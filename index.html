@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wedding Venue Shortlist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Playfair+Display:ital,wght@1,500&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/400.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/700.css" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f5f4,#241e1b);--card:light-dark(#fffefb,#332b26);--ink:light-dark(#3d3530,#f7f5f4);
+--mute:light-dark(#7a634c,#c3b5aa);--line:light-dark(#e6e0d9,#4e433c);--gold:light-dark(#6b94ad,#a8c8da);
+--plum:light-dark(#60524b,#e6e0d9);--soft:light-dark(#ece8e4,#3f3631);--blue:#8aaec4}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Aileron,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+input,select,textarea,button{font:inherit;color:inherit}
+input,select,textarea{font-size:16px;width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:6px 2px;min-height:40px;border-radius:0}
+textarea{resize:vertical;min-height:72px;border:1px solid var(--line);border-radius:8px;padding:8px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
+button{cursor:pointer;min-height:44px;border-radius:999px;border:1px solid var(--plum);background:transparent;padding:0 18px;color:var(--plum)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button.solid{background:var(--plum);color:var(--bg)}
+.lab{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:end}
+header h1{font-size:clamp(40px,7vw,64px);color:var(--plum)}
+header h1 i{font:italic 500 1em "Playfair Display",Georgia,serif;color:var(--gold)}
+.intro{color:var(--mute);max-width:46ch;margin:12px 0 0}
+.set{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px}
+.count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
+.count div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center}
+.count b{display:block;font:400 clamp(24px,4vw,32px)/1 "DM Serif Display",serif;color:var(--plum)}
+@media(max-width:700px){header .wrap{grid-template-columns:1fr}}
+</style>
+<header class="band"><div class="wrap">
+  <div>
+    <h1>Venue <i>shortlist</i></h1>
+    <p class="intro">Compare every venue on one page: costs add up as you type, deposits turn into what's left to pay, and the best-value pick rises to the top. Everything saves in your browser.</p>
+  </div>
+  <div>
+    <div class="set">
+      <label><span class="lab">Wedding date</span><input type="date" id="wdate"></label>
+      <label><span class="lab">Currency</span><select id="cur"><option>€</option><option>$</option><option>£</option><option>CHF</option><option>AUD</option><option>CAD</option></select></label>
+    </div>
+    <div class="count" id="count"></div>
+  </div>
+</div></header>
+
+<style>
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) ;gap:14px}
+.pod{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--blue);border-radius:16px;padding:16px 18px}
+.pod h3{font-size:clamp(22px,3vw,28px);margin-top:4px;overflow-wrap:anywhere}
+.pod p{margin:4px 0 0;color:var(--mute);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bars{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:12px;align-items:center;padding:6px 0;font-size:14px}
+.bar .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .t{height:12px;background:var(--soft);border-radius:99px;overflow:hidden;position:relative}
+.bar .t span{position:absolute;inset:0 auto 0 0;background:var(--plum);border-radius:99px;transition:width .4s}
+.bar .t em{position:absolute;inset:0 auto 0 0;background:var(--blue);border-radius:99px}
+.bar .v{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.key{font-size:13px;color:var(--mute);margin-top:6px}
+.key i{display:inline-block;width:10px;height:10px;border-radius:3px;vertical-align:-1px;margin:0 4px 0 10px}
+@media(max-width:700px){.sum{grid-template-columns:1fr}}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="sum" id="sum"></div>
+  <div class="bars"><div id="bars"></div><div class="key"><i style="background:var(--blue)"></i>deposit paid <i style="background:var(--plum)"></i>left to pay</div></div>
+</div></section>
+
+<style>
+.rowhead{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:end;margin-bottom:14px}
+.rowhead h2{font-size:clamp(30px,4vw,40px)}
+.nav{display:flex;gap:8px}
+.row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 18px;scrollbar-width:thin}
+.card{flex:0 0 min(340px,86vw);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 18px;display:flex;flex-direction:column;gap:6px}
+.card .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card .no{font:500 22px Caveat,cursive;color:var(--gold)}
+.card .name{font:400 26px/1.1 "DM Serif Display",serif;border-bottom:1px solid var(--line)}
+.stars{display:flex;gap:2px}
+.stars button{border:0;min-height:40px;min-width:36px;padding:0;font-size:24px;color:var(--line);border-radius:6px}
+.stars button.on{color:var(--blue)}
+.grp{margin-top:10px;font:700 13px Aileron,sans-serif;color:var(--plum);border-top:1px dashed var(--line);padding-top:10px}
+.f2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}
+.cost{display:grid;grid-template-columns:minmax(0,1fr) 7.5em;gap:10px;align-items:center}
+.cost span{font-size:14px}
+.cost input{text-align:right;font-variant-numeric:tabular-nums;min-height:36px}
+.tot{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums;padding:6px 0;white-space:nowrap}
+.tot.big{font:400 22px "DM Serif Display",serif;color:var(--plum);border-top:1px solid var(--line);margin-top:4px;padding-top:8px}
+.link{font-size:14px;color:var(--plum)}
+.days{font-size:13px;color:var(--gold)}
+.del{border-color:var(--line);color:var(--mute);margin-top:10px}
+.add{flex:0 0 min(240px,70vw);scroll-snap-align:start;border:1.5px dashed var(--line);border-radius:20px;display:grid;place-items:center;font-size:20px;min-height:200px;color:var(--plum);background:transparent}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="rowhead"><h2>The venues</h2>
+    <div class="nav"><button id="prev" aria-label="Previous venue">←</button><button id="next" aria-label="Next venue">→</button></div></div>
+  <p class="lab" id="samplenote" style="margin:0 0 10px">Three sample venues are filled in so you can see how it works — overwrite them or press Start fresh below.</p>
+  <div class="row" id="row" tabindex="0"></div>
+</div></section>
+
+<style>
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#io{display:none;margin-top:14px}
+#io.open{display:block}
+.msg{font-size:14px;color:var(--gold);min-height:1.4em;margin:8px 0 0}
+.credit{margin-top:22px;font-size:13px;color:var(--mute)}
+</style>
+<footer class="band" style="padding-top:0"><div class="wrap">
+  <button class="solid" id="copy">Copy my data</button>
+  <button id="paste">Load data</button>
+  <button id="print">Print / PDF</button>
+  <button id="fresh">Start fresh</button>
+</div>
+<div class="wrap"><div id="io"><textarea id="iotext" rows="5" placeholder="Paste data copied from another device, then press Load"></textarea><button class="solid" id="load" style="margin-top:8px">Load</button></div>
+<p class="msg" id="msg" role="status"></p>
+<p class="credit">Made with love by <span style="font:500 18px Caveat,cursive;color:var(--gold)">aibymee</span> · free to use, not for resale</p></div>
+</footer>
+
+<script>
+{
+const COSTS=[["coord","Event coordination"],["recep","Reception"],["rent","Venue rental"],["cater","Catering"],["sound","Sound & lighting"],["stage","Stage & dance floor"],["alc","Alcohol"],["cake","Cake cutting fee"],["cork","Corkage"],["band","Band / DJ"],["food","Extra food & drinks"],["park","Parking"]];
+const KEY="venue-shortlist-v1";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const blank=()=>({id:Math.random().toString(36).slice(2,9),name:"",rate:0,web:"",loc:"",contact:"",cap:"",avail:"",parking:"",style:"",costs:{},dep:"",notes:""});
+const sample=()=>{
+  const a=blank(),b=blank(),c=blank();
+  Object.assign(a,{name:"Villa delle Rose",rate:5,loc:"Lake Como",cap:"120",parking:"Free on site",style:"Garden, lake view",costs:{rent:"6500",cater:"14400",alc:"2800",sound:"900"},dep:"3000",notes:"Golden-hour terrace for photos"});
+  Object.assign(b,{name:"Tenuta Olivo",rate:4,loc:"Tuscany",cap:"150",parking:"Free on site",style:"Rustic farmhouse",costs:{rent:"4800",cater:"12600",alc:"2200",band:"1800",cork:"400"},dep:"1500",notes:"Olive grove ceremony, need marquee if rain"});
+  Object.assign(c,{name:"Palazzo Bianco",rate:3,loc:"Milan centre",cap:"90",parking:"Paid nearby",style:"Classic city palace",costs:{rent:"9000",cater:"11700",coord:"1200",sound:"1500"},dep:"",notes:"No outdoor space"});
+  return {date:"",cur:"€",sample:true,venues:[a,b,c]};
+};
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!Array.isArray(S.venues))S=sample();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const num=v=>{const n=parseFloat(String(v).replace(/[^0-9.,-]/g,"").replace(",","."));return isFinite(n)?n:0};
+const total=v=>COSTS.reduce((s,[k])=>s+num(v.costs[k]),0);
+const money=n=>{const c=S.cur;const t=Math.round(n).toLocaleString();return c.length>1?t+" "+c:c+t};
+const today=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
+const parseD=s=>{if(!s)return null;const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const daysTo=s=>{const d=parseD(s);return d?Math.round((d-today())/864e5):null};
+
+function countdown(){
+  const d=daysTo(S.date);
+  let cells;
+  if(d===null)cells=[["—","months"],["—","weeks"],["—","days"],["Set","the date"]];
+  else if(d<0)cells=[["♥","married"],["",""],["",""],[-d,"days ago"]];
+  else{const t=today(),w=parseD(S.date);let m=(w.getFullYear()-t.getFullYear())*12+w.getMonth()-t.getMonth();if(w.getDate()<t.getDate())m--;
+    cells=[[Math.max(0,m),"months"],[Math.floor(d/7),"weeks"],[d,"days"],[d===0?"Today":"♥",d===0?"is the day":"to go"]]}
+  $("count").innerHTML=cells.map(([b,l])=>`<div><b>${esc(b)}</b><span class="lab">${esc(l)}</span></div>`).join("");
+}
+
+function summary(){
+  const vs=S.venues.filter(v=>v.name||total(v));
+  const priced=vs.filter(v=>total(v)>0);
+  const cheap=priced.slice().sort((a,b)=>total(a)-total(b))[0];
+  const top=vs.slice().sort((a,b)=>b.rate-a.rate||total(a)-total(b))[0];
+  const value=priced.filter(v=>v.rate>0).sort((a,b)=>(b.rate/total(b))-(a.rate/total(a)))[0];
+  const pod=(lab,v,sub)=>`<div class="pod"><span class="lab">${lab}</span><h3>${v?esc(v.name||"Unnamed venue"):"—"}</h3><p>${v?sub(v):"Add costs and ratings to see this"}</p></div>`;
+  const perG=v=>num(v.cap)?` · ${money(total(v)/num(v.cap))} per guest`:"";
+  $("sum").innerHTML=pod("Lowest total",cheap,v=>money(total(v))+perG(v))+pod("Highest rated",top&&top.rate?top:null,v=>"★".repeat(v.rate)+" · "+money(total(v)))+pod("Best value",value,v=>`${v.rate}★ for ${money(total(v))}`);
+  const max=Math.max(1,...S.venues.map(total));
+  $("bars").innerHTML=S.venues.map((v,i)=>{const t=total(v),dp=Math.min(num(v.dep),t);
+    return `<div class="bar"><span class="n">${esc(v.name||"Venue "+(i+1))}</span><span class="t"><span style="width:${t/max*100}%"></span><em style="width:${dp/max*100}%"></em></span><span class="v">${money(t)}</span></div>`}).join("");
+}
+
+function cardTotals(i){
+  const v=S.venues[i],c=document.querySelector(`.card[data-i="${i}"]`);if(!c)return;
+  const t=total(v);
+  c.querySelector(".t-total").textContent=money(t);
+  c.querySelector(".t-left").textContent=money(Math.max(0,t-num(v.dep)));
+  const d=daysTo(v.avail);
+  c.querySelector(".days").textContent=d===null?"":d<0?"date has passed":d===0?"available today":`${d} days from today`;
+}
+
+function render(){
+  $("wdate").value=S.date||"";$("cur").value=S.cur;
+  $("samplenote").style.display=S.sample?"":"none";
+  const f=(i,k,lab,type="text",ph="")=>`<label><span class="lab">${lab}</span><input data-i="${i}" data-k="${k}" type="${type}" placeholder="${esc(ph)}" value="${esc(S.venues[i][k])}"></label>`;
+  $("row").innerHTML=S.venues.map((v,i)=>`<article class="card" data-i="${i}">
+    <div class="top"><span class="no">No. ${i+1}</span><div class="stars" role="group" aria-label="Rating">${[1,2,3,4,5].map(n=>`<button data-star="${n}" data-i="${i}" class="${n<=v.rate?"on":""}" aria-label="${n} star${n>1?"s":""}">★</button>`).join("")}</div></div>
+    <input class="name" data-i="${i}" data-k="name" placeholder="Venue name" value="${esc(v.name)}" aria-label="Venue name">
+    <div class="grp">General info</div>
+    ${f(i,"web","Website","url","https://")}
+    ${/^https?:\/\//i.test(v.web)?`<a class="link" href="${esc(v.web)}" target="_blank" rel="noopener">Open website ↗</a>`:""}
+    <div class="f2">${f(i,"loc","Location")}${f(i,"cap","Guest capacity","number")}</div>
+    ${f(i,"contact","Contact","text","Name, phone or email")}
+    <label><span class="lab">Available date</span><input data-i="${i}" data-k="avail" type="date" value="${esc(v.avail)}"></label><span class="days"></span>
+    <div class="f2"><label><span class="lab">Parking</span><select data-i="${i}" data-k="parking">${["","Free on site","Paid on site","Paid nearby","None"].map(o=>`<option ${o===v.parking?"selected":""} value="${esc(o)}">${o||"—"}</option>`).join("")}</select></label>${f(i,"style","Décor / style")}</div>
+    <div class="grp">Payments & fees</div>
+    ${COSTS.map(([k,l])=>`<label class="cost"><span>${l}</span><input inputmode="decimal" data-i="${i}" data-c="${k}" value="${esc(v.costs[k])}" placeholder="0"></label>`).join("")}
+    <div class="tot big"><span>Total</span><span class="t-total"></span></div>
+    <label class="cost"><span>Deposit paid</span><input inputmode="decimal" data-i="${i}" data-k="dep" value="${esc(v.dep)}" placeholder="0"></label>
+    <div class="tot"><span>Left to pay</span><b class="t-left"></b></div>
+    <div class="grp">Notes</div>
+    <textarea data-i="${i}" data-k="notes" placeholder="Pros, cons, questions to ask…">${esc(v.notes)}</textarea>
+    <button class="del" data-del="${i}">Remove venue</button>
+  </article>`).join("")+(S.venues.length<10?`<button class="add" id="add">+ Add a venue</button>`:"");
+  S.venues.forEach((_,i)=>cardTotals(i));
+  countdown();summary();
+}
+
+let undo=null;
+const msg=t=>{$("msg").textContent=t};
+const touch=()=>{if(S.sample){S.sample=false;$("samplenote").style.display="none"}save()};
+
+$("row").addEventListener("input",e=>{
+  const el=e.target,i=+el.dataset.i;if(isNaN(i))return;const v=S.venues[i];
+  if(el.dataset.c)v.costs[el.dataset.c]=el.value;else if(el.dataset.k)v[el.dataset.k]=el.value;
+  touch();cardTotals(i);summary();
+});
+$("row").addEventListener("change",e=>{if(e.target.dataset.k==="web"){render()}});
+$("row").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.star){const v=S.venues[+b.dataset.i],n=+b.dataset.star;v.rate=v.rate===n?0:n;touch();render()}
+  else if(b.dataset.del){const i=+b.dataset.del;undo=JSON.stringify(S);S.venues.splice(i,1);touch();render();msg("Venue removed.");showUndo()}
+  else if(b.id==="add"){S.venues.push(blank());touch();render();const cs=document.querySelectorAll(".card");cs[cs.length-1].scrollIntoView({behavior:"smooth",inline:"start",block:"nearest"});cs[cs.length-1].querySelector(".name").focus({preventScroll:true})}
+});
+function showUndo(){const u=document.createElement("button");u.textContent="Undo";u.style.marginLeft="10px";u.onclick=()=>{S=JSON.parse(undo);save();render();msg("Restored.")};$("msg").append(u)}
+
+$("wdate").addEventListener("input",e=>{S.date=e.target.value;save();countdown()});
+$("cur").addEventListener("change",e=>{S.cur=e.target.value;save();render()});
+const step=d=>{const r=$("row"),w=(r.querySelector(".card")?.offsetWidth||320)+16;r.scrollBy({left:d*w,behavior:"smooth"})};
+$("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);
+$("row").addEventListener("keydown",e=>{if(e.target!==$("row"))return;if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)});
+
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S));msg("Copied — paste it into Load data on any device.")}catch(e){$("io").classList.add("open");$("iotext").value=JSON.stringify(S);$("iotext").select();msg("Select and copy the text above.")}};
+$("paste").onclick=()=>{$("io").classList.toggle("open");$("iotext").value="";$("iotext").focus()};
+$("load").onclick=()=>{try{const d=JSON.parse($("iotext").value);if(!Array.isArray(d.venues))throw 0;undo=JSON.stringify(S);S=d;S.sample=false;save();render();$("io").classList.remove("open");msg("Loaded.");showUndo()}catch(e){msg("That doesn't look like copied shortlist data.")}};
+$("print").onclick=()=>{try{window.print()}catch(e){msg("Use your browser's print menu.")}};
+$("fresh").onclick=()=>{undo=JSON.stringify(S);S={date:S.date,cur:S.cur,sample:false,venues:[blank(),blank(),blank()]};save();render();msg("Clean slate.");showUndo()};
+
+render();
+}
+</script>
+<style>@media print{body{background:#fff;color:#000}.nav,footer,.add,.del,#samplenote{display:none!important}.row{display:block;overflow:visible}.card{break-inside:avoid;margin-bottom:16px;border-color:#ccc}}</style>
+</body>
+</html>
