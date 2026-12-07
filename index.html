@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wedding Venue Shortlist</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Playfair+Display:ital,wght@1,500&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/400.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/700.css" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#f7f5f4,#241e1b);--card:light-dark(#fffefb,#332b26);--ink:light-dark(#3d3530,#f7f5f4);
---mute:light-dark(#7a634c,#c3b5aa);--line:light-dark(#e6e0d9,#4e433c);--gold:light-dark(#414a35,#b8bbae);
---plum:light-dark(#60524b,#e6e0d9);--soft:light-dark(#ece8e4,#3f3631);--blue:light-dark(#888d7e,#b8bbae);--sage:#b8bbae}
+--mute:light-dark(#7a634c,#c3b5aa);--line:light-dark(#e6e0d9,#4e433c);--gold:light-dark(#5f7079,#b5bec3);
+--plum:light-dark(#60524b,#e6e0d9);--soft:light-dark(#ece8e4,#3f3631);--blue:light-dark(#788991,#b5bec3);--sage:light-dark(#b5bec3,#788991)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Aileron,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
 .band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 input,select,textarea,button{font:inherit;color:inherit}
@@ -40,7 +40,7 @@ header h1 i{font:italic 500 1em "Playfair Display",Georgia,serif;color:var(--blu
 .set{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px}
 .count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
 .count div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center}
-.count b{display:block;font:400 clamp(24px,4vw,32px)/1 "DM Serif Display",serif;color:var(--plum)}
+.count b{display:block;font:400 clamp(24px,4vw,32px)/1 "Playfair Display",serif;color:var(--plum)}
 @media(max-width:700px){header .wrap{grid-template-columns:1fr}}
 </style>
 <header class="band"><div class="wrap">
@@ -85,8 +85,8 @@ header h1 i{font:italic 500 1em "Playfair Display",Georgia,serif;color:var(--blu
 .row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 18px;scrollbar-width:thin}
 .card{flex:0 0 min(340px,86vw);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 18px;display:flex;flex-direction:column;gap:6px}
 .card .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.card .no{font:500 22px Caveat,cursive;color:var(--gold)}
-.card .name{font:400 26px/1.1 "DM Serif Display",serif;border-bottom:1px solid var(--line)}
+.card .no{font:400 32px "Brittany Signature",Brittany,"Mrs Saint Delafield",cursive;color:var(--gold)}
+.card .name{font:400 26px/1.1 "Playfair Display",serif;border-bottom:1px solid var(--line)}
 .stars{display:flex;gap:2px}
 .stars button{border:0;min-height:40px;min-width:36px;padding:0;font-size:24px;color:var(--line);border-radius:6px}
 .stars button.on{color:var(--blue)}
@@ -96,7 +96,7 @@ header h1 i{font:italic 500 1em "Playfair Display",Georgia,serif;color:var(--blu
 .cost span{font-size:14px}
 .cost input{text-align:right;font-variant-numeric:tabular-nums;min-height:36px}
 .tot{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums;padding:6px 0;white-space:nowrap}
-.tot.big{font:400 22px "DM Serif Display",serif;color:var(--plum);border-top:1px solid var(--line);margin-top:4px;padding-top:8px}
+.tot.big{font:400 22px "Playfair Display",serif;color:var(--plum);border-top:1px solid var(--line);margin-top:4px;padding-top:8px}
 .link{font-size:14px;color:var(--plum)}
 .days{font-size:13px;color:var(--gold)}
 .del{border-color:var(--line);color:var(--mute);margin-top:10px}
@@ -124,7 +124,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 </div>
 <div class="wrap"><div id="io"><textarea id="iotext" rows="5" placeholder="Paste data copied from another device, then press Load"></textarea><button class="solid" id="load" style="margin-top:8px">Load</button></div>
 <p class="msg" id="msg" role="status"></p>
-<p class="credit">Made with love by <span style="font:500 18px Caveat,cursive;color:var(--gold)">aibymee</span> · free to use, not for resale</p></div>
+<p class="credit">Made with love by <span style="font:400 28px "Brittany Signature",Brittany,"Mrs Saint Delafield",cursive;color:var(--gold)">aibymee</span> · free to use, not for resale</p></div>
 </footer>
 
 <script>
