@@ -11,8 +11,8 @@
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#f7f5f4,#241e1b);--card:light-dark(#fffefb,#332b26);--ink:light-dark(#3d3530,#f7f5f4);
---mute:light-dark(#7a634c,#c3b5aa);--line:light-dark(#e6e0d9,#4e433c);--gold:light-dark(#6b94ad,#a8c8da);
---plum:light-dark(#60524b,#e6e0d9);--soft:light-dark(#ece8e4,#3f3631);--blue:#8aaec4}
+--mute:light-dark(#7a634c,#c3b5aa);--line:light-dark(#e6e0d9,#4e433c);--gold:light-dark(#414a35,#b8bbae);
+--plum:light-dark(#60524b,#e6e0d9);--soft:light-dark(#ece8e4,#3f3631);--blue:light-dark(#888d7e,#b8bbae);--sage:#b8bbae}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Aileron,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
@@ -35,7 +35,7 @@ button.solid{background:var(--plum);color:var(--bg)}
 <style>
 header .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:end}
 header h1{font-size:clamp(40px,7vw,64px);color:var(--plum)}
-header h1 i{font:italic 500 1em "Playfair Display",Georgia,serif;color:var(--gold)}
+header h1 i{font:italic 500 1em "Playfair Display",Georgia,serif;color:var(--blue)}
 .intro{color:var(--mute);max-width:46ch;margin:12px 0 0}
 .set{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px}
 .count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
@@ -67,7 +67,7 @@ header h1 i{font:italic 500 1em "Playfair Display",Georgia,serif;color:var(--gol
 .bar .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bar .t{height:12px;background:var(--soft);border-radius:99px;overflow:hidden;position:relative}
 .bar .t span{position:absolute;inset:0 auto 0 0;background:var(--plum);border-radius:99px;transition:width .4s}
-.bar .t em{position:absolute;inset:0 auto 0 0;background:var(--blue);border-radius:99px}
+.bar .t em{position:absolute;inset:0 auto 0 0;background:var(--sage);border-radius:99px}
 .bar .v{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
 .key{font-size:13px;color:var(--mute);margin-top:6px}
 .key i{display:inline-block;width:10px;height:10px;border-radius:3px;vertical-align:-1px;margin:0 4px 0 10px}
@@ -75,7 +75,7 @@ header h1 i{font:italic 500 1em "Playfair Display",Georgia,serif;color:var(--gol
 </style>
 <section class="band" style="padding-top:0"><div class="wrap">
   <div class="sum" id="sum"></div>
-  <div class="bars"><div id="bars"></div><div class="key"><i style="background:var(--blue)"></i>deposit paid <i style="background:var(--plum)"></i>left to pay</div></div>
+  <div class="bars"><div id="bars"></div><div class="key"><i style="background:var(--sage)"></i>deposit paid <i style="background:var(--plum)"></i>left to pay</div></div>
 </div></section>
 
 <style>
